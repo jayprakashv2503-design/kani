@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jay 💖 Kanishka | Our Love Journey</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body{
+    overflow:hidden;
+    background:#000;
+    color:#fff;
+  }
+  .page{
+    display:none;
+    height:100vh;
+    width:100vw;
+    background-size:cover;
+    background-position:center;
+    text-align:center;
+    padding:3rem;
+    animation:fadeIn 1s ease forwards;
+  }
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  #home{background:url('https://images.unsplash.com/photo-1503264116251-35a269479413') center/cover no-repeat;}
+  #memories{background:url('https://images.unsplash.com/photo-1511988617509-a57c8a288659') center/cover no-repeat;}
+  #why{background:url('https://images.unsplash.com/photo-1473187983305-f615310e7daa') center/cover no-repeat;}
+  #quiz{background:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1') center/cover no-repeat;}
+  #poem{background:url('https://images.unsplash.com/photo-1494526585095-c41746248156') center/cover no-repeat;}
+  #proposal{background:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover no-repeat;}
+  h1,h2{margin-bottom:1rem;text-shadow:0 0 10px #ff9;}
+  button{
+    margin-top:2rem;
+    background:#ff4081;
+    color:#fff;
+    border:none;
+    padding:1rem 2rem;
+    border-radius:50px;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:transform .3s;
+  }
+  button:hover{transform:scale(1.1);}
+  .poem-box{
+    max-width:700px;
+    margin:2rem auto;
+    background:rgba(0,0,0,.6);
+    padding:2rem;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(255,192,203,.5);
+  }
+  img.memory-photo{
+    width:250px;
+    height:auto;
+    border-radius:20px;
+    margin:1rem;
+    box-shadow:0 0 20px rgba(255,255,255,.7);
+    transition:transform .3s;
+  }
+  img.memory-photo:hover{transform:scale(1.1);}
+  .heart{
+    position:absolute;
+    color:#ff66b2;
+    animation:float 4s linear infinite;
+    font-size:20px;
+  }
+  @keyframes float{
+    0%{transform:translateY(0) rotate(0);}
+    100%{transform:translateY(-800px) rotate(360deg);}
+  }
+</style>
+</head>
+<body>
+<div id="home" class="page" style="display:block;">
+  <h1>Hey Kanishka 💕</h1>
+  <p>Jay Prakash welcomes you to a journey through his heart.</p>
+  <button onclick="nextPage('memories')">Begin ❤️</button>
+</div>
+
+<div id="memories" class="page">
+  <h2>Our Memories 🌸</h2>
+  <p>Back in 11th class, a little bell rang in my heart for you... since then everything changed.</p>
+  <div>
+    <img src="your_photo1.jpg" alt="Memory" class="memory-photo">
+    <!-- replace your_photo1.jpg with your uploaded photo -->
+  </div>
+  <button onclick="nextPage('why')">Next ➡️</button>
+</div>
+
+<div id="why" class="page">
+  <h2>Why I Love You 💖</h2>
+  <ul style="list-style:none;font-size:1.2rem;line-height:2;">
+    <li>Your smile lights up my world 😊</li>
+    <li>Your kindness melts my heart 💫</li>
+    <li>Your eyes speak more than words 🌟</li>
+  </ul>
+  <button onclick="nextPage('quiz')">Next ➡️</button>
+</div>
+
+<div id="quiz" class="page">
+  <h2>Little Love Quiz 💞</h2>
+  <p>Guess which flower I would gift you?</p>
+  <button onclick="answer(true)">Roses 🌹</button>
+  <button onclick="answer(false)">Tulips 🌷</button>
+  <button onclick="answer(false)">Sunflower 🌻</button>
+  <p id="feedback"></p>
+</div>
+
+<div id="poem" class="page">
+  <h2>From My Heart to Yours 💌</h2>
+  <div class="poem-box">
+    <p>
+      Kanishka,<br><br>
+      From the very first moment I felt something in my heart,<br>
+      I knew it was special — it was you.<br>
+      Every smile, every laugh, every glance of yours,<br>
+      has filled my life with colors I never knew existed.<br><br>
+      Even when we were apart, I kept thinking of you...<br>
+      Your pink WhatsApp DP, your laugh in class, our little chats...<br>
+      All of it made me fall deeper in love with you.<br><br>
+      Today, I want to tell you —<br>
+      You are my everything, my dream, my forever. ❤️
+    </p>
+  </div>
+  <img src="your_photo2.jpg" alt="Kanishka photo" class="memory-photo">
+  <!-- replace with your second photo -->
+  <button onclick="nextPage('proposal')">Next ➡️</button>
+</div>
+
+<div id="proposal" class="page">
+  <h1>Will You Be Mine Forever? 💍</h1>
+  <button onclick="showYes()">YES ❤️</button>
+  <button onclick="showNo()">NO 💔</button>
+  <h2 id="answer" style="margin-top:2rem;"></h2>
+</div>
+
+<script>
+const pages=['home','memories','why','quiz','poem','proposal'];
+function nextPage(id){
+  pages.forEach(p=>document.getElementById(p).style.display='none');
+  document.getElementById(id).style.display='block';
+  createHearts();
+}
+function answer(correct){
+  const f=document.getElementById('feedback');
+  f.innerText=correct?"Correct! 🌹 You know me so well!":"Try again 💔";
+}
+function showYes(){
+  const ans=document.getElementById('answer');
+  ans.innerHTML="You said YES! 💖<br>Forever begins now...";
+  confetti();
+}
+function showNo(){
+  document.getElementById('answer').innerText="Even if you say no, you'll always be my favorite dream 💔";
+}
+function createHearts(){
+  for(let i=0;i<15;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.innerText='💖';
+    h.style.left=Math.random()*window.innerWidth+'px';
+    h.style.top='100vh';
+    h.style.fontSize=(Math.random()*20+10)+'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  }
+}
+function confetti(){
+  for(let i=0;i<60;i++){
+    createHearts();
+  }
+}
+</script>
+</body>
+</html>
